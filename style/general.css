@@ -60,4 +60,5 @@ footer.shell {
 .terminal-log a { text-decoration: underline; }
 .terminal-prompt { display: flex; align-items: baseline; gap: .6rem; margin-top: .5rem; }
 .terminal-prompt input { flex: 1; min-width: 0; color: inherit; background: transparent; border: 0; font: inherit; }
+.terminal-prompt input:focus { outline: none; }
 .terminal-prompt button { background: transparent; border: 1px solid var(--line); padding: .2rem .55rem; }
