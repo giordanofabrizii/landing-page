@@ -38,8 +38,10 @@ def article(project, index):
     return f'''      <article>
         <div class="preview"><img style="--focus: {focus}; --zoom: {zoom:g}" src="{image}" alt="Anteprima di {title}"{loading}></div>
         <div class="details">
-          <h3>{title}</h3>
-          <time class="project-year" datetime="{year}">{year}</time>
+          <div class="project-heading">
+            <h3>{title}</h3>
+            <time class="project-year" datetime="{year}">{year}</time>
+          </div>
           <p class="stack">{stack}</p>
           <p class="description">{description}</p>
           {actions}

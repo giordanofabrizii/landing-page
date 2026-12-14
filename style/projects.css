@@ -9,7 +9,8 @@
 }
 .project-group + .project-group { margin-top: clamp(2rem, 5vw, 4rem); }
 .project-group h2 { margin: 0 0 1rem; color: var(--accent); font: 1.25rem var(--mono); }
-.project-year { margin-top: .35rem; color: var(--muted); font: .9rem var(--mono); }
+.project-heading { display: flex; align-items: baseline; gap: .75rem; max-width: 100%; }
+.project-year { flex: none; color: var(--muted); font: .9rem var(--mono); }
 .gallery article {
   display: grid;
   grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
