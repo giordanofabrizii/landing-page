@@ -1,13 +1,13 @@
-<h1>GF</h1>
-<nav>
-  <ul>
-    <li><a href="/">Home</a></li>
-    <li><a href="/progetti">Progetti</a></li>
-  </ul>
-</nav>
-<div>
-  <span id="theme-toggle">
-    <img  src="../img/moon.png" id="moon-icon" alt="Moon icon">
-    <img src="../img/sun.png" id="sun-icon" class="invert" alt="Sun icon">
-  </span>
-</div>
+<a class="brand" href="/" target="_self" aria-label="Portfolio di Giordano Fabrizi"><b aria-hidden="true">&gt;_</b> gf<span>~/portfolio</span></a>
+<nav aria-label="Navigazione principale"><a href="/" target="_self">Home</a><a href="/progetti" target="_self">Progetti</a></nav>
+<button id="theme-toggle" type="button" aria-label="Cambia tema">◐ Tema</button>
+<dialog id="bonus-game" aria-labelledby="bonus-title">
+  <h2 id="bonus-title"></h2>
+  <p class="game-message" role="status"></p>
+  <div class="game-choices"></div>
+  <div class="game-actions">
+    <a class="game-demo" target="_blank" rel="noopener" hidden></a>
+    <button class="game-retry" type="button" hidden>Riprova</button>
+    <button class="game-close" type="button">Chiudi</button>
+  </div>
+</dialog>
