@@ -23,6 +23,8 @@
   aspect-ratio: 3 / 2;
   overflow: hidden;
 }
+.gallery .project-placeholder { display: block; color: var(--muted); }
+.project-placeholder h3 { font: 1rem var(--mono); }
 .preview img {
   display: block;
   width: 100%;

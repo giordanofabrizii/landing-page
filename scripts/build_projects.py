@@ -17,6 +17,8 @@ def project_link(url, label, title):
 
 def article(project, index):
     title = escape(project["titolo"])
+    if project.get("segnaposto"):
+        return f'      <article class="project-placeholder"><h3>{title}</h3></article>'
     year = escape(str(project["anno"]))
     description = escape(project["descrizione"], quote=False)
     stack = escape(" · ".join(project["tecnologie"]))

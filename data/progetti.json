@@ -1,5 +1,30 @@
 [
   {
+    "titolo": "Money Flow",
+    "categoria": "Applicazioni web",
+    "anno": 2024,
+    "descrizione": "Raccoglie entrate e uscite in una dashboard per monitorare i movimenti e pianificare il budget personale.",
+    "tecnologie": [
+      "HTML",
+      "JavaScript",
+      "Sass",
+      "Bootstrap",
+      "MySQL",
+      "Laravel"
+    ],
+    "immagine": "/img/money-flow.png",
+    "ritaglio": {
+      "focus": "42% 34%",
+      "zoom": 1.25
+    },
+    "repository": "https://github.com/giordanofabrizii/laravel-money-flow"
+  },
+  {
+    "titolo": "Nuovo progetto",
+    "categoria": "Applicazioni web",
+    "segnaposto": true
+  },
+  {
     "titolo": "Super Tris",
     "categoria": "Giochi",
     "anno": 2024,
@@ -11,7 +36,7 @@
     ],
     "immagine": "/img/super-tic-tac-toe.png",
     "ritaglio": {
-      "focus": "50% 80%",
+      "focus": "50% 95%",
       "zoom": 1.22
     },
     "demo": "https://tris.giordanofabrizi.com/"
@@ -49,6 +74,19 @@
       "zoom": 1.14
     },
     "demo": "https://giordanofabrizii.github.io/Visual-Memory-Game"
+  },
+  {
+    "titolo": "Campo Minato",
+    "categoria": "Giochi",
+    "anno": 2024,
+    "descrizione": "Scegli il livello di difficoltà e scopri le caselle della griglia cercando di evitare le mine.",
+    "tecnologie": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "immagine": "/img/campominato.png",
+    "demo": "https://giordanofabrizii.github.io/js-campominato-dom/"
   },
   {
     "titolo": "Spotify Web Clone",
@@ -98,25 +136,5 @@
       "zoom": 1.0
     },
     "demo": "https://giordanofabrizii.github.io/htmlcss-discord"
-  },
-  {
-    "titolo": "Money Flow",
-    "categoria": "Applicazioni web",
-    "anno": 2024,
-    "descrizione": "Raccoglie entrate e uscite in una dashboard per monitorare i movimenti e pianificare il budget personale.",
-    "tecnologie": [
-      "HTML",
-      "JavaScript",
-      "Sass",
-      "Bootstrap",
-      "MySQL",
-      "Laravel"
-    ],
-    "immagine": "/img/money-flow.png",
-    "ritaglio": {
-      "focus": "42% 34%",
-      "zoom": 1.25
-    },
-    "repository": "https://github.com/giordanofabrizii/laravel-money-flow"
   }
 ]
