@@ -9,6 +9,7 @@ const help = [
   'play <gioco>    Mostra il link alla demo',
   'history         Elenca gli ultimi comandi digitati',
   'git log         Mostra le tappe del mio percorso',
+  'wireframe       Mostra la struttura della pagina',
   'clear           Pulisce il terminale',
   'exit            Chiude il terminale',
   'help            Mostra i comandi',
@@ -22,6 +23,32 @@ const winningLines = [
 ]
 let board
 let catalog
+let wireframeTimer
+
+function hideWireframe() {
+  clearTimeout(wireframeTimer)
+  wireframeTimer = undefined
+  for (const block of document.querySelectorAll('[data-wireframe]')) {
+    delete block.dataset.wireframe
+  }
+}
+
+function showWireframe() {
+  clearTimeout(wireframeTimer)
+  for (const block of document.querySelectorAll('header, main, main section, article, figure, .preview, .details, footer')) {
+    block.dataset.wireframe = block.matches('.preview, .details') ? '.' + block.className : block.localName
+  }
+  wireframeTimer = setTimeout(hideWireframe, 10000)
+  line('Struttura visibile per 10 secondi. Premi Esc per uscire.')
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && wireframeTimer !== undefined) {
+    event.preventDefault()
+    event.stopPropagation()
+    hideWireframe()
+  }
+}, true)
 
 function scrollToPrompt() {
   log.scrollTop = log.scrollHeight
@@ -38,6 +65,7 @@ function line(text, className = '') {
 }
 
 function closeTerminal() {
+  hideWireframe()
   board = undefined
   terminal.hidden = true
   toggle.setAttribute('aria-expanded', 'false')
@@ -154,6 +182,7 @@ form.addEventListener('submit', event => {
   switch (command) {
     case 'whoami': return line('Giordano Fabrizi')
     case 'help': return line(help)
+    case 'wireframe': return showWireframe()
     case 'ls -a': return line('progetti/\n.segreto')
     case 'cat .segreto': return line('Digita tris per iniziare una partita.')
     case 'history': return line(recentCommands.join('\n'))
