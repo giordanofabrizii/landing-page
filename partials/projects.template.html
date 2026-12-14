@@ -20,7 +20,19 @@
 {{progetti}}
     </div>
   </main>
-  <footer class="shell"><span>Giordano Fabrizi</span><a href="#inizio">Torna su ↑</a></footer>
+  <footer class="shell">
+    <button type="button" id="terminal-toggle" aria-expanded="false" aria-controls="terminal">Giordano Fabrizi</button>
+    <a href="#inizio">Torna su ↑</a>
+    <section id="terminal" aria-label="Terminale del portfolio" hidden>
+      <div class="terminal-log" role="log" aria-label="Risposte del terminale" tabindex="0"></div>
+      <form class="terminal-prompt">
+        <label for="terminal-input">gf:~$</label>
+        <input id="terminal-input" aria-label="Comando del terminale" placeholder="Digita help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+        <button type="submit" aria-label="Esegui comando">↵</button>
+      </form>
+    </section>
+  </footer>
   <script src="/js/common.js"></script>
+  <script type="module" src="/js/terminal.js"></script>
 </body>
 </html>

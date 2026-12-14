@@ -14,15 +14,7 @@
   <main class="shell">
     <section class="hero" aria-labelledby="name">
       <div class="intro">
-        <button type="button" class="command" id="terminal-toggle" aria-expanded="false" aria-controls="terminal">$ whoami</button>
-        <section id="terminal" aria-label="Terminale del portfolio" hidden>
-          <div class="terminal-log" role="log" aria-label="Risposte del terminale" tabindex="0"></div>
-          <form class="terminal-prompt">
-            <label for="terminal-input">gf:~$</label>
-            <input id="terminal-input" aria-label="Comando del terminale" placeholder="Digita help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
-            <button type="submit" aria-label="Esegui comando">↵</button>
-          </form>
-        </section>
+        <p class="command">$ whoami</p>
         <h1 id="name">Giordano<br>Fabrizi<span class="cursor" aria-hidden="true"></span></h1>
         <p class="role">Sviluppatore web · Roma</p>
         <p class="bio">Sviluppo applicazioni web in NATLA. Lavoro con React, TypeScript e PHP, con attenzione alla leggibilità del codice e alla sua manutenzione.</p>
@@ -45,7 +37,18 @@
       <dt>Apprendimento</dt><dd>Approfondisco linguaggi e framework sperimentandoli nei progetti web.</dd>
     </dl></section>
   </main>
-  <footer class="shell"><span>Giordano Fabrizi</span><a href="#inizio">Torna su ↑</a></footer>
+  <footer class="shell">
+    <button type="button" id="terminal-toggle" aria-expanded="false" aria-controls="terminal">Giordano Fabrizi</button>
+    <a href="#inizio">Torna su ↑</a>
+    <section id="terminal" aria-label="Terminale del portfolio" hidden>
+      <div class="terminal-log" role="log" aria-label="Risposte del terminale" tabindex="0"></div>
+      <form class="terminal-prompt">
+        <label for="terminal-input">gf:~$</label>
+        <input id="terminal-input" aria-label="Comando del terminale" placeholder="Digita help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+        <button type="submit" aria-label="Esegui comando">↵</button>
+      </form>
+    </section>
+  </footer>
   <script src="/js/common.js"></script>
   <script type="module" src="/js/terminal.js"></script>
 </body>

@@ -43,3 +43,21 @@ img.logo { width: 4vh; height: 4vh; }
 #scrollTopBtn { display: none; position: fixed; bottom: 1rem; right: 1rem; padding: .8rem; background: var(--accent); cursor: pointer; }
 #scrollTopBtn img { width: 1rem; }
 @media (max-width: 32rem) { .brand span { display: none; } }
+footer.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  row-gap: 1rem;
+  padding-block: 1.3rem;
+  border-top: 1px solid var(--line);
+  font: .85rem/1.6 var(--mono);
+}
+#terminal-toggle { justify-self: start; padding: 0; border: 0; background: transparent; }
+#terminal-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
+#terminal { grid-column: 1 / -1; min-width: 0; padding: clamp(.85rem, 2vw, 1.5rem); border: 1px solid var(--line); background: var(--secondary); font: 1rem/1.5 var(--mono); }
+.terminal-log { max-height: 16rem; overflow-y: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+.terminal-log .echo, .terminal-prompt label { color: var(--accent); }
+.terminal-log a { text-decoration: underline; }
+.terminal-prompt { display: flex; align-items: baseline; gap: .6rem; margin-top: .5rem; }
+.terminal-prompt input { flex: 1; min-width: 0; color: inherit; background: transparent; border: 0; font: inherit; }
+.terminal-prompt button { background: transparent; border: 1px solid var(--line); padding: .2rem .55rem; }

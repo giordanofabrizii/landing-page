@@ -79,7 +79,8 @@ async function catalogReply(command, output) {
         link.textContent = 'Apri la demo ↗'
         output.replaceChildren(game.titolo + ' · ' + game.anno + '\n', link)
       } else {
-        output.textContent = 'Usa play <gioco>. Giochi disponibili: ' + games.map(project => slug(project.titolo)).join(', ')
+        const suggestions = games.map(project => slug(project.titolo)).filter(name => name !== 'super-tris')
+        output.textContent = 'Usa play <gioco>. Giochi disponibili: ' + suggestions.join(', ')
       }
     }
   } catch {

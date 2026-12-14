@@ -40,7 +40,7 @@
 .description { max-width: 62ch; color: var(--muted); }
 .project-link { margin-top: auto; padding-block: 1rem .35rem; text-decoration: underline; text-underline-offset: .3em; }
 .project-link:hover, footer a:hover { color: var(--accent); }
-footer { display: flex; justify-content: space-between; margin-top: 4rem; border-top: 1px solid var(--line); padding-block: 1.3rem; font-size: .85rem; }
+footer { margin-top: 4rem; }
 @media (max-width: 46rem) {
   .gallery article { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .preview { width: min(100%, 24rem); }
