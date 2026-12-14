@@ -36,7 +36,7 @@ def article(project, index):
             if field == "repository" and urlsplit(url).hostname == "github.com":
                 label = "Vedi su GitHub"
             links.append(project_link(url, label, title))
-    actions = "\n          ".join(links)
+    actions = "".join(f"\n          {link}" for link in links)
     return f'''      <article>
         <div class="preview"><img style="--focus: {focus}; --zoom: {zoom:g}" src="{image}" alt="Anteprima di {title}"{loading}></div>
         <div class="details">
@@ -45,8 +45,7 @@ def article(project, index):
             <time class="project-year" datetime="{year}">{year}</time>
           </div>
           <p class="stack">{stack}</p>
-          <p class="description">{description}</p>
-          {actions}
+          <p class="description">{description}</p>{actions}
         </div>
       </article>'''
 

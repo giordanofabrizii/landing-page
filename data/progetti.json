@@ -20,9 +20,12 @@
     "repository": "https://github.com/giordanofabrizii/laravel-money-flow"
   },
   {
-    "titolo": "Nuovo progetto",
+    "titolo": "FoodFlow",
     "categoria": "Applicazioni web",
-    "segnaposto": true
+    "anno": 2026,
+    "descrizione": "Mostra quali ricette puoi preparare con gli ingredienti in dispensa e calcola cosa comprare per il tuo piano alimentare. Quando confermi una preparazione, aggiorna le quantità rimaste.",
+    "tecnologie": ["React", "TypeScript", "Mantine", "TanStack Router", "TanStack Query", "PHP", "Framework X", "MySQL"],
+    "immagine": "/img/foodflow.svg"
   },
   {
     "titolo": "Super Tris",
