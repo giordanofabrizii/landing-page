@@ -1,47 +1,37 @@
-;(function () {
-  const savedTheme = localStorage.getItem('theme')
-  document.documentElement.classList.add(savedTheme || 'light')
-})()
+// Il sito ha storicamente salvato "light" per la palette scura.
+const themeRoot = document.documentElement
+themeRoot.classList.add(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light')
 
-function toggleTheme() {
-  const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light'
-  const next = current === 'dark' ? 'light' : 'dark'
-  document.documentElement.classList.remove(current)
-  document.documentElement.classList.add(next)
-  localStorage.setItem('theme', next)
-}
-
-fetch('./partials/header.html')
-  .then((res) => {
-    if (!res.ok) throw new Error('File non trovato')
-    return res.text()
+fetch('/partials/header.html')
+  .then(response => {
+    if (!response.ok) throw new Error('Impossibile caricare la navigazione')
+    return response.text()
   })
-  .catch(() => {
-    // Prova percorso alternativo
-    return fetch('../partials/header.html').then((res) => {
-      if (!res.ok) throw new Error('File non trovato nel percorso alternativo')
-      return res.text()
+  .then(html => {
+    const header = document.getElementById('header')
+    header.innerHTML = html
+    const activePath = document.body.classList.contains('home') ? '/' : '/progetti'
+    header.querySelector('nav a[href="' + activePath + '"]').setAttribute('aria-current', 'page')
+    const toggle = header.querySelector('#theme-toggle')
+    function updateLabel() {
+      toggle.setAttribute('aria-label', themeRoot.classList.contains('light') ? 'Attiva tema chiaro' : 'Attiva tema scuro')
+    }
+    updateLabel()
+    toggle.addEventListener('click', () => {
+      const current = themeRoot.classList.contains('light') ? 'light' : 'dark'
+      const next = current === 'light' ? 'dark' : 'light'
+      themeRoot.classList.replace(current, next)
+      localStorage.setItem('theme', next)
+      updateLabel()
     })
   })
-  .then((html) => {
-    document.getElementById('header').innerHTML = html
-    document.getElementById('theme-toggle').addEventListener('click', toggleTheme)
-  })
-  .catch((err) => {
-    console.error('Errore nel caricamento dell’header:', err)
-  })
+  .catch(console.error)
 
-const btn = document.getElementById('scrollTopBtn')
 const container = document.querySelector('.scrollTopContainer')
-
-container.addEventListener('scroll', () => {
-  if (container.scrollTop > 200) {
-    btn.style.display = 'flex'
-  } else {
-    btn.style.display = 'none'
-  }
-})
-
-btn.addEventListener('click', () => {
-  container.scrollTo({ top: 0, behavior: 'smooth' })
-})
+if (container) {
+  const button = document.getElementById('scrollTopBtn')
+  container.addEventListener('scroll', () => {
+    button.style.display = container.scrollTop > 200 ? 'flex' : 'none'
+  })
+  button.addEventListener('click', () => container.scrollTo({ top: 0, behavior: 'smooth' }))
+}
