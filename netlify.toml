@@ -1,2 +1,3 @@
 [build]
+    command = "python3 scripts/build_projects.py"
     functions = "functions"
