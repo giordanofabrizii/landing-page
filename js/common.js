@@ -1,3 +1,7 @@
+import { setupGames } from './easter-eggs.js'
+
+console.info('Se stai leggendo qui, prova a cliccare sul mio nome nel footer.')
+
 // Il sito ha storicamente salvato "light" per la palette scura.
 const themeRoot = document.documentElement
 themeRoot.classList.add(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light')
@@ -10,6 +14,7 @@ fetch('/partials/header.html')
   .then(html => {
     const header = document.getElementById('header')
     header.innerHTML = html
+    setupGames(header)
     const activePath = document.body.classList.contains('home') ? '/' : '/progetti'
     header.querySelector('nav a[href="' + activePath + '"]').setAttribute('aria-current', 'page')
     const toggle = header.querySelector('#theme-toggle')

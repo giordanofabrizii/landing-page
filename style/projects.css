@@ -45,3 +45,5 @@ footer { margin-top: 4rem; }
   .gallery article { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .preview { width: min(100%, 24rem); }
 }
+.archive-link { display: inline-block; margin-block: 1.25rem; color: var(--muted); font: .9rem var(--mono); }
+.archive-link:hover { color: var(--accent); text-decoration: underline; }

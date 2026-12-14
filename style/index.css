@@ -4,7 +4,8 @@
 .command, .stack { color: var(--accent); }
 .command { margin-bottom: 1.5rem; }
 h1 { font-size: clamp(4.5rem, 8.7vw, 8rem); line-height: .87; letter-spacing: -.075em; }
-.cursor { display: inline-block; margin-left: .13em; width: .32em; height: .075em; background: var(--accent); }
+.cursor { position: relative; margin-left: .13em; padding: 0; width: max(.32em, 28px); height: max(.32em, 28px); vertical-align: baseline; border: 0; background: transparent; }
+.cursor::after { content: ""; position: absolute; inset: auto 0 0; height: .075em; background: var(--accent); }
 .role { margin: 1.8rem 0 1rem; }
 .bio { max-width: 47ch; color: var(--muted); }
 .actions, .social { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; font-size: .9rem; }
