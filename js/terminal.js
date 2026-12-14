@@ -7,6 +7,8 @@ const help = [
   'whoami          Mostra il nome',
   'ls progetti     Elenca i progetti per categoria',
   'play <gioco>    Mostra il link alla demo',
+  'history         Elenca gli ultimi comandi digitati',
+  'git log         Mostra le tappe del mio percorso',
   'clear           Pulisce il terminale',
   'exit            Chiude il terminale',
   'help            Mostra i comandi',
@@ -90,7 +92,7 @@ async function catalogReply(command, output) {
         link.textContent = 'Apri la demo ↗'
         output.replaceChildren(game.titolo + ' · ' + game.anno + '\n', link)
       } else {
-        const suggestions = games.map(project => slug(project.titolo)).filter(name => name !== 'super-tris')
+        const suggestions = games.map(project => slug(project.titolo))
         output.textContent = 'Usa play <gioco>. Giochi disponibili: ' + suggestions.join(', ')
       }
     }
@@ -153,8 +155,9 @@ form.addEventListener('submit', event => {
     case 'whoami': return line('Giordano Fabrizi')
     case 'help': return line(help)
     case 'ls -a': return line('progetti/\n.segreto')
-    case 'cat .segreto': return line('Nove caselle. Tre in fila. Il comando ha quattro lettere.')
-    case 'history': return line(recentCommands.join('\n') + '\n\nSessione precedente: play super-tris')
+    case 'cat .segreto': return line('Digita tris per iniziare una partita.')
+    case 'history': return line(recentCommands.join('\n'))
+    case 'git log':
     case 'git log --oneline': return line([
       '2025-03  feat: inizio a sviluppare applicazioni web in NATLA',
       '2024-10  feat: completo il master in sviluppo web di Boolean Careers',
