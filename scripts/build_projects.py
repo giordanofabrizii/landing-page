@@ -12,7 +12,7 @@ def project_link(url, label, title):
     parts = urlsplit(url)
     if parts.scheme not in ("https", "http") or not parts.hostname:
         raise ValueError(f"Link non valido per {title}: {url}")
-    return f'<a class="project-link" href="{escape(url)}" aria-label="{label}, {title}">{label} ↗</a>'
+    return f'<a class="project-link" href="{escape(url)}" target="_blank" rel="noopener" aria-label="{label}, {title}">{label} ↗</a>'
 
 
 def article(project, index):
