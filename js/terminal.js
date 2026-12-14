@@ -3,9 +3,8 @@ const terminal = document.querySelector('#terminal')
 const log = terminal.querySelector('.terminal-log')
 const form = terminal.querySelector('form')
 const input = terminal.querySelector('input')
-const identity = 'Giordano Fabrizi · Sviluppatore web · Roma'
 const help = [
-  'whoami          Mostra il profilo',
+  'whoami          Mostra il nome',
   'ls progetti     Elenca i progetti per categoria',
   'play <gioco>    Mostra il link alla demo',
   'clear           Pulisce il terminale',
@@ -42,7 +41,7 @@ toggle.addEventListener('click', () => {
   if (!terminal.hidden) return closeTerminal()
   terminal.hidden = false
   toggle.setAttribute('aria-expanded', 'true')
-  line(identity)
+  scrollToPrompt()
   input.focus()
 })
 
@@ -105,7 +104,7 @@ form.addEventListener('submit', event => {
   line('gf:~$ ' + raw, 'echo')
   const command = raw.toLowerCase().replace(/\s+/g, ' ')
   switch (command) {
-    case 'whoami': return line(identity)
+    case 'whoami': return line('Giordano Fabrizi')
     case 'help': return line(help)
     case 'ls -a': return line('progetti/\n.segreto')
     case 'cat .segreto': return line('Hai trovato il livello bonus.\nLa prossima mossa è tua: play super-tris')
