@@ -12,7 +12,13 @@ const help = [
   'help            Mostra i comandi',
 ].join('\n')
 
-let previousCommand = ''
+const recentCommands = []
+const winningLines = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6],
+]
+let board
 let catalog
 
 function scrollToPrompt() {
@@ -30,6 +36,7 @@ function line(text, className = '') {
 }
 
 function closeTerminal() {
+  board = undefined
   terminal.hidden = true
   toggle.setAttribute('aria-expanded', 'false')
   log.replaceChildren()
@@ -47,9 +54,9 @@ toggle.addEventListener('click', () => {
 
 terminal.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeTerminal()
-  if (event.key === 'ArrowUp' && event.target === input && previousCommand) {
+  if (event.key === 'ArrowUp' && event.target === input && recentCommands.length) {
     event.preventDefault()
-    input.value = previousCommand
+    input.value = recentCommands.at(-1)
     input.setSelectionRange(input.value.length, input.value.length)
   }
 })
@@ -94,11 +101,50 @@ async function catalogReply(command, output) {
   if (output === log.lastElementChild && document.activeElement === input) scrollToPrompt()
 }
 
+function showBoard() {
+  const cells = board.map((mark, index) => mark || String(index + 1))
+  const rows = [0, 3, 6].map(start => cells.slice(start, start + 3).join(' | '))
+  line(rows.join('\n--+---+--\n'))
+}
+
+function finishTurn(mark) {
+  const won = winningLines.some(row => row.every(index => board[index] === mark))
+  if (!won && board.includes('')) return false
+  showBoard()
+  if (!won) line('Pareggio!')
+  else line(mark === 'X' ? 'Hai vinto!' : 'Ha vinto il terminale.')
+  board = undefined
+  catalogReply('play super-tris', line('Caricamento…'))
+  return true
+}
+
+function terminalMove() {
+  // Completa un tris o blocca quello del giocatore.
+  for (const mark of ['O', 'X']) {
+    for (const row of winningLines) {
+      const empty = row.find(index => !board[index])
+      if (empty !== undefined && row.filter(index => board[index] === mark).length === 2) return empty
+    }
+  }
+  return [4, 0, 2, 6, 8, 1, 3, 5, 7].find(index => !board[index])
+}
+
+function playTurn(command) {
+  if (!/^[1-9]$/.test(command)) return line('Scegli una casella da 1 a 9.')
+  const index = Number(command) - 1
+  if (board[index]) return line('Casella occupata. Scegline una libera.')
+  board[index] = 'X'
+  if (finishTurn('X')) return
+  board[terminalMove()] = 'O'
+  if (!finishTurn('O')) showBoard()
+}
+
 form.addEventListener('submit', event => {
   event.preventDefault()
   const raw = input.value.trim()
   if (!raw) return
-  previousCommand = raw
+  recentCommands.push(raw)
+  if (recentCommands.length > 20) recentCommands.shift()
   input.value = ''
   input.focus()
   line('gf:~$ ' + raw, 'echo')
@@ -107,12 +153,26 @@ form.addEventListener('submit', event => {
     case 'whoami': return line('Giordano Fabrizi')
     case 'help': return line(help)
     case 'ls -a': return line('progetti/\n.segreto')
-    case 'cat .segreto': return line('Hai trovato il livello bonus.\nLa prossima mossa è tua: play super-tris')
+    case 'cat .segreto': return line('Nove caselle. Tre in fila. Il comando ha quattro lettere.')
+    case 'history': return line(recentCommands.join('\n') + '\n\nSessione precedente: play super-tris')
+    case 'git log --oneline': return line([
+      '2025-03  feat: inizio a sviluppare applicazioni web in NATLA',
+      '2024-10  feat: completo il master in sviluppo web di Boolean Careers',
+      '2023-07  init: inizio a realizzare giochi web come freelance',
+    ].join('\n'))
+    case 'tris':
+      board = Array(9).fill('')
+      line('Tu sei X, il terminale è O. Scegli una casella da 1 a 9.')
+      return showBoard()
     case 'clear': return log.replaceChildren()
     case 'exit': return closeTerminal()
   }
   if (command === 'ls progetti' || command === 'play' || command.startsWith('play ')) {
     catalogReply(command, line('Caricamento…'))
+  } else if (command === 'sudo' || command.startsWith('sudo ')) {
+    line('Permesso negato. Anche qui si passa dalla code review.')
+  } else if (board) {
+    playTurn(command)
   } else {
     line('Comando sconosciuto. Digita help.')
   }
