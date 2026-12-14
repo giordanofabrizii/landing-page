@@ -7,6 +7,9 @@
   line-height: .96;
   letter-spacing: -.075em;
 }
+.project-group + .project-group { margin-top: clamp(2rem, 5vw, 4rem); }
+.project-group h2 { margin: 0 0 1rem; color: var(--accent); font: 1.25rem var(--mono); }
+.project-year { margin-top: .35rem; color: var(--muted); font: .9rem var(--mono); }
 .gallery article {
   display: grid;
   grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
@@ -29,7 +32,7 @@
   transform-origin: var(--focus);
 }
 .details { display: flex; flex: 1; align-items: flex-start; flex-direction: column; }
-.details h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.12; letter-spacing: -.05em; }
+.details h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.12; letter-spacing: -.05em; }
 .stack { margin-block: .65rem 1rem; font-size: .85rem; }
 .description { max-width: 62ch; color: var(--muted); }
 .project-link { margin-top: auto; padding-block: 1rem .35rem; text-decoration: underline; text-underline-offset: .3em; }

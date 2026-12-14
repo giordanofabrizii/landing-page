@@ -17,6 +17,7 @@ def project_link(url, label, title):
 
 def article(project, index):
     title = escape(project["titolo"])
+    year = escape(str(project["anno"]))
     description = escape(project["descrizione"], quote=False)
     stack = escape(" · ".join(project["tecnologie"]))
     image = escape(project["immagine"])
@@ -37,7 +38,8 @@ def article(project, index):
     return f'''      <article>
         <div class="preview"><img style="--focus: {focus}; --zoom: {zoom:g}" src="{image}" alt="Anteprima di {title}"{loading}></div>
         <div class="details">
-          <h2>{title}</h2>
+          <h3>{title}</h3>
+          <time class="project-year" datetime="{year}">{year}</time>
           <p class="stack">{stack}</p>
           <p class="description">{description}</p>
           {actions}
@@ -48,7 +50,15 @@ def article(project, index):
 def main():
     projects = json.loads((ROOT / "data/progetti.json").read_text(encoding="utf-8"))
     template = (ROOT / "partials/projects.template.html").read_text(encoding="utf-8")
-    rows = "\n".join(article(project, index) for index, project in enumerate(projects))
+    groups = {}
+    for index, project in enumerate(projects):
+        groups.setdefault(project["categoria"], []).append(article(project, index))
+
+    sections = []
+    for category, articles in groups.items():
+        heading = f'      <h2>{escape(category)}</h2>'
+        sections.append("\n".join(['    <section class="project-group">', heading, *articles, "    </section>"]))
+    rows = "\n".join(sections)
     (ROOT / "pages/projects.html").write_text(template.replace("{{progetti}}", rows), encoding="utf-8")
     print(f"Pagina generata con {len(projects)} progetti.")
 
