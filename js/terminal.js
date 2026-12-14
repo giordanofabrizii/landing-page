@@ -16,12 +16,17 @@ const help = [
 let previousCommand = ''
 let catalog
 
+function scrollToPrompt() {
+  log.scrollTop = log.scrollHeight
+  terminal.closest('footer').scrollIntoView({ block: 'end', inline: 'nearest' })
+}
+
 function line(text, className = '') {
   const element = document.createElement('p')
   element.className = className
   element.textContent = text
   log.append(element)
-  log.scrollTop = log.scrollHeight
+  scrollToPrompt()
   return element
 }
 
@@ -87,7 +92,7 @@ async function catalogReply(command, output) {
     catalog = undefined
     output.textContent = 'Catalogo non disponibile. Riprova.'
   }
-  if (output === log.lastElementChild) log.scrollTop = log.scrollHeight
+  if (output === log.lastElementChild && document.activeElement === input) scrollToPrompt()
 }
 
 form.addEventListener('submit', event => {
